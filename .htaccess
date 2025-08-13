@@ -1,0 +1,30 @@
+# Deny direct access to config files
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny direct access to class files
+<Files "BakingCalculator.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny access to SQL files
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny access to backup files
+<Files "*~">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
